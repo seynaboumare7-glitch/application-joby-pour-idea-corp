@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const [n,t,m] of [['icone-180',180,.6],['icone-192',192,.6],['icone-512',512,.6],['icone-masque-512',512,.46]]){const p=await b.newPage({viewport:{width:t,height:t}});
+const r=n==='icone-192'||n==='icone-512'?t*.22:0;
+await p.setContent(`<body style="margin:0;background:transparent"><svg width="${t}" height="${t}" viewBox="0 0 100 100"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#3D5A73"/><stop offset="1" stop-color="#3D5A73"/></linearGradient></defs><rect width="100" height="100" rx="${r/t*100}" fill="url(#g)"/><g transform="translate(50 50) scale(${m/.6})" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 -24V9a14 14 0 0 1-28 0" stroke="#fff" stroke-width="10.500"/><circle cx="21" cy="-23" r="5.500" fill="#B9CAD8"/></g></svg>`);
+await p.screenshot({path:`${__dirname}/../site/icones/${n}.png`,omitBackground:true})}await b.close()})()

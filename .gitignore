@@ -1,0 +1,11 @@
+node_modules/
+.vercel/
+.env*
+*.zip
+*.log
+*.keystore
+*.jks
+*.aab
+*.apk
+tests-ecrans/*.png
+tests-ecrans/package*.json

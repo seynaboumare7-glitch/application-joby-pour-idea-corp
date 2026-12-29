@@ -1,1 +1,21 @@
-# application-joby-pour-idea-corp
+# Joby by Idea Corp
+
+Application de mise en relation entre des entreprises ou des particuliers et des profils contrôlés, au Sénégal.
+En ligne : https://joby-senegal.vercel.app
+
+![Joby sur téléphone](docs/apercu-telephone.png)
+
+- `site/` : l'application complète, installable sur téléphone. À publier telle quelle, sans compilation.
+- `supabase/migrations/` : la base de données, déjà installée sur le projet Supabase de Joby. À appliquer dans l'ordre pour une nouvelle base.
+- `supabase/donnees_test/` : 25 profils fictifs.
+- `supabase/tests/` : tests des règles d'accès, à lancer sur une base locale.
+- `tests-ecrans/` : essai des quatre espaces dans un navigateur, avec une base locale (PostgreSQL et PostgREST).
+- `docs/base-de-donnees.md` : règles et choix de la base.
+
+`site/config.js` contient l'adresse de la base et sa clé **publique**, faite pour être visible : ce sont les règles d'accès qui protègent les données. Ne jamais ajouter ici de mot de passe, de clé secrète Supabase ni de clé de signature Android : ce dépôt est public.
+
+## Avant l'ouverture au public
+1. Brancher un service d'envoi d'emails (Supabase > Authentication > SMTP). Le service fourni par défaut ne sert qu'aux essais.
+2. Brancher les paiements réels (`confirmer_paiement` est prête à recevoir les confirmations).
+3. Ajouter la politique de confidentialité et la suppression de compte.
+4. Supprimer les comptes de démonstration.

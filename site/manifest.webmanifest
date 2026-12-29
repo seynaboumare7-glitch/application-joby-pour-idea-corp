@@ -1,0 +1,11 @@
+{
+  "id": "/", "name": "Joby by Idea Corp", "short_name": "Joby", "lang": "fr", "dir": "ltr",
+  "description": "Trouvez des profils contrôlés, à Dakar et au Sénégal.",
+  "start_url": "/", "scope": "/", "display": "standalone", "orientation": "any",
+  "background_color": "#F3F5F7", "theme_color": "#FFFFFF", "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icone-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

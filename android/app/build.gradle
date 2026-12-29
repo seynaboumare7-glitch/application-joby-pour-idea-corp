@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' version '8.13.0' }
+
+// Adresse du site affiché par l'application : à changer ici quand le nom de domaine sera prêt.
+def hote = 'joby-senegal.vercel.app'
+
+android {
+    namespace 'com.ideacorp.joby'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.ideacorp.joby'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+        manifestPlaceholders = [hote: hote]
+        resValue 'string', 'adresse', "https://${hote}/"
+        resValue 'string', 'liaison', """[{\\"relation\\":[\\"delegate_permission/common.handle_all_urls\\"],\\"target\\":{\\"namespace\\":\\"web\\",\\"site\\":\\"https://${hote}\\"}}]"""
+    }
+}
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.4' }

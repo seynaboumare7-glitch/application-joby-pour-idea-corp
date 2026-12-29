@@ -10,6 +10,7 @@ En ligne : https://joby-senegal.vercel.app
 - `supabase/donnees_test/` : 25 profils fictifs.
 - `supabase/tests/` : tests des règles d'accès, à lancer sur une base locale.
 - `tests-ecrans/` : essai des quatre espaces dans un navigateur, avec une base locale (PostgreSQL et PostgREST).
+- `android/` : l'application Android (`com.ideacorp.joby`), qui ouvre le site en plein écran. L'adresse se règle en haut de `android/app/build.gradle`.
 - `docs/base-de-donnees.md` : règles et choix de la base.
 
 `site/config.js` contient l'adresse de la base et sa clé **publique**, faite pour être visible : ce sont les règles d'accès qui protègent les données. Ne jamais ajouter ici de mot de passe, de clé secrète Supabase ni de clé de signature Android : ce dépôt est public.
@@ -19,3 +20,7 @@ En ligne : https://joby-senegal.vercel.app
 2. Brancher les paiements réels (`confirmer_paiement` est prête à recevoir les confirmations).
 3. Ajouter la politique de confidentialité et la suppression de compte.
 4. Supprimer les comptes de démonstration.
+
+## Android
+Construire avec Gradle 8.14 et le SDK Android 36, depuis `android/` : `gradle assembleDebug` (test) ou `gradle bundleRelease` (Play Store, à signer ensuite).
+Le plein écran sans barre d'adresse demande de publier `/.well-known/assetlinks.json` sur le site, avec l'empreinte de la clé de signature.

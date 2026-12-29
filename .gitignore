@@ -9,3 +9,6 @@ node_modules/
 *.apk
 tests-ecrans/*.png
 tests-ecrans/package*.json
+android/local.properties
+android/.gradle/
+android/**/build/

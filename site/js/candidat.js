@@ -23,7 +23,7 @@ function ecrNouveauProfil() {
       <h4 class="sstitre">Profil professionnel</h4><div class="grid2">${champ('Métier recherché','metier','',{requis:true,max:120})}${champ("Années d'expérience",'exp','0',{type:'number',at:'min="0" max="70"'})}</div>
       <div class="grid2">${choix('Type de profil','interface','2',[['2','Services à la carte (particuliers)'],['1','Emploi salarié (entreprises)']],'data-c="typeProfil"')}${choix('Secteur','secteur','',optSecteurs(2))}</div>
       <div class="grid2">${champ('Zone affichée (quartier, commune)','zone','',{requis:true})}${choix("Vignette affichée à la place d'une photo",'silhouette','n',[['n','Silhouette neutre'],['f','Silhouette femme'],['h','Silhouette homme']])}</div>
-      <label class="case"><input type="checkbox" name="consentement" value="1" required><span>J'accepte la publication de mon profil <b>anonymisé</b> et la transmission de mes coordonnées à un employeur ou un client qui les débloque. Je peux retirer ce consentement à tout moment.</span></label>
+      <label class="case"><input type="checkbox" name="consentement" value="1" required><span>J'accepte la publication de mon profil <b>anonymisé</b> et la transmission de mes coordonnées à un employeur ou un client qui les débloque. Je peux retirer ce consentement à tout moment. <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></span></label>
       <button class="cta" type="submit">Créer mon profil</button><p class="aide">${esc(DISCLAIMER)}</p></form>`;
 }
 F.nouveauProfil = async v => {

@@ -22,9 +22,10 @@ function ossature(contenu) {
   return `${S.compte.test ? '<div class="bandeau">Compte de test — profils fictifs, paiements simulés</div>' : ''}
     <header><div class="bar"><div class="logo">Joby <span>${{entreprise:'Recrutement',client:'Services',candidat:'Espace candidat',admin:'Back-office'}[r]}</span></div>
       <div class="ident"><button class="cloche" data-a="notifs" aria-label="Notifications${n ? ' — ' + n + ' non lues' : ''}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>${n ? `<span class="cl-n">${n > 99 ? '99+' : n}</span>` : ''}</button>
+        <button class="cloche" data-a="monCompte" aria-label="Mon compte"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${I_CONTACT}</svg></button>
         <span class="nm">${esc(nom)}</span><button class="deco" data-a="deconnexion">Déconnexion</button></div></div></header>
     ${menu.length > 1 ? `<nav class="menu" aria-label="Menu principal"><div class="in">${menu.map(([v, l]) => `<button data-a="go" data-x="${v}" aria-current="${S.vue === v ? 'page' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICONES[v]}</svg><span class="long">${v === 'avis' && S.moi?.interface === 1 ? 'Mes références' : l}</span><span class="court">${v === 'avis' && S.moi?.interface === 1 ? 'Références' : COURTS[v]}</span></button>`).join('')}</div></nav>` : ''}
-    <main class="wrap">${contenu}</main><footer class="pied"><b>Joby by Idea Corp</b><br>${esc(DISCLAIMER)}</footer>`;
+    <main class="wrap">${contenu}</main><footer class="pied"><b>Joby by Idea Corp</b> · <button data-a="monCompte">Mon compte</button> · <a href="confidentialite.html">Confidentialité</a><br>${esc(DISCLAIMER)}</footer>`;
 }
 A.notifs = async () => {
   afficher('Notifications', `<div class="bloc">${S.notifs.map(x => `<div class="rang"><div class="pr"><b style="font-weight:${x.lu ? 500 : 700}">${esc(x.message)}</b><small>${dateFr(x.le)}${x.lu ? '' : ' · nouveau'}</small></div></div>`).join('') || '<p class="gris">Aucune notification pour le moment.</p>'}</div>`);

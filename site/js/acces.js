@@ -38,7 +38,7 @@ function ecrAccueil() {
       </div></section>
     <section class="sect"><div class="avert"><b>Avertissement</b>${esc(DISCLAIMER)}</div></section>
   </div>
-  <footer class="pied"><b>Joby by Idea Corp</b> — IDEA Corp SAS, Dakar, Sénégal.<br><button data-a="porte" data-x="admin">Administration</button></footer>`;
+  <footer class="pied"><b>Joby by Idea Corp</b> — IDEA Corp SAS, Dakar, Sénégal.<br>${LIENS_LEGAUX} · <button data-a="porte" data-x="admin">Administration</button></footer>`;
 }
 A.porte = x => { S.porte = x; S.mode = 'connexion'; S.erreur = S.info = ''; go('acces'); };
 A.mode = x => { S.mode = x; S.erreur = S.info = ''; rendre(); };
@@ -58,6 +58,7 @@ function ecrAcces() {
   if (m === 'inscription') return carteAcces(p, `${onglets}<form data-f="inscription">${haut}
       ${champ(p.nom,'nom','',{requis:true,max:120,at:'autocomplete="name"'})}${mail}
       ${champ('Mot de passe','mdp','',{type:'password',requis:true,at:'minlength="8" autocomplete="new-password"',aide:'8 caractères au minimum.'})}
+      <p class="aide" style="margin-bottom:12px">En créant un compte, vous reconnaissez avoir lu la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
       <button class="cta" type="submit">Créer mon compte</button></form>`);
   return carteAcces(p, `${onglets}<form data-f="connexion">${haut}${mail}
       ${champ('Mot de passe','mdp','',{type:'password',requis:true,at:'autocomplete="current-password"'})}

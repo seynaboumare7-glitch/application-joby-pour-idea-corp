@@ -34,3 +34,6 @@ protections d'écran (contournables).
 ## Hors périmètre
 Écrans, paiement réel, facturation de la commission mensuelle, « Pass 7 jours » (contenu non défini
 dans la maquette : tarif conservé mais inactif), invitation à noter après deux jours, envoi d'emails/SMS.
+
+## Suppression de compte
+`supprimer_mon_compte()` efface le compte et les données personnelles. L'application retire d'abord les fichiers ; la base refuse de continuer s'il en reste. Les paiements, reçus et dossiers sont gardés sans lien avec la personne. Tests : `supabase/tests/suppression.sql` et `tests-ecrans/suppression.js`.

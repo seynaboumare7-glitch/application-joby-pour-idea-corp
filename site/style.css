@@ -459,3 +459,13 @@ header{background:#fff;color:var(--encre);border-bottom:1px solid var(--ligne)}
 .toast{border-radius:4px}.vide{border-style:solid}.bandeau{font-weight:500}.onglets2,.onglets2 button{border-radius:4px}.onglets2 button[aria-pressed="true"]{box-shadow:0 0 0 1px var(--ligne)}
 .installer{background:#fff;border:1px solid var(--ligne)}.installer small{color:var(--gris)}
 @media(max-width:700px){.menu{border-bottom:0;border-top:1px solid var(--ligne);box-shadow:none}.hero-pub{padding-top:calc(28px + env(safe-area-inset-top))}}
+
+/* pages de texte, mon compte */
+.pied a,.aide a,.case a,.texte a{color:var(--encre-2);text-decoration:underline}
+.effets{padding-left:18px;font-size:14px;margin-bottom:16px}.effets li{margin-bottom:6px}
+.texte{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+.texte .haut-p{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--ligne);padding-bottom:14px;margin-bottom:28px;font-weight:600}
+.texte .haut-p a{font-weight:500;font-size:14px}
+.texte h1{font-size:28px;line-height:1.2;margin-bottom:6px}.texte .maj{color:var(--gris);font-size:14px;margin-bottom:24px}
+.texte h2{font-size:19px;margin:30px 0 8px}.texte p{margin-bottom:10px}.texte ul,.texte ol{padding-left:20px;margin-bottom:12px}.texte li{margin-bottom:6px}
+.texte table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;background:#fff}.texte th,.texte td{border:1px solid var(--ligne);padding:9px 11px;text-align:left;vertical-align:top}.texte th{background:var(--or-clair)}

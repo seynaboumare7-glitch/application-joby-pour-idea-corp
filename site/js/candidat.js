@@ -14,10 +14,11 @@ const PIECES = [['cni',"Carte nationale d'identité"],['passeport','Passeport']]
 const choixMob = v => choix('Mobilité géographique','mobilite',v ? '1' : '0',[['1','Oui — accepte de se déplacer ou de changer de ville'],['0','Non']]);
 const choixDispo = v => choix('Disponibilité','disponibilite',v,DISPOS.includes(v) ? DISPOS : [v, ...DISPOS]);
 
+const MAJEUR = () => { const d = new Date(); d.setFullYear(d.getFullYear() - 18); return d.toISOString().slice(0, 10); };   // la base refuse aussi les mineurs
 function ecrNouveauProfil() {
   return `<h1 class="titre">Créez votre <em>profil</em></h1><p class="sous">Votre nom, votre téléphone, votre adresse et votre pièce d'identité ne sont jamais affichés publiquement : ils servent à vérifier votre dossier.</p>
     <form class="panneau" style="margin-top:16px;max-width:700px" data-f="nouveauProfil">${ERR}<h4 class="sstitre">Identité</h4>
-      <div class="grid2">${champ('Nom et prénom','nom',S.compte.nom,{requis:true,max:120})}${champ('Date de naissance','naissance','',{type:'date',requis:true,at:`max="${new Date().toISOString().slice(0,10)}"`})}</div>
+      <div class="grid2">${champ('Nom et prénom','nom',S.compte.nom,{requis:true,max:120})}${champ('Date de naissance','naissance','',{type:'date',requis:true,at:`max="${MAJEUR()}"`,aide:'Joby est réservé aux personnes de 18 ans et plus.'})}</div>
       <div class="grid2">${champ('Téléphone','tel','',{type:'tel',requis:true,at:'minlength="7"'})}${champ('Email de contact','mail',S.mail || '',{type:'email'})}</div>${champ('Adresse exacte (confidentielle)','adresse','',{requis:true})}
       <div class="grid2">${choix('Pièce d\'identité','piece','cni',PIECES)}${champ('Numéro de la pièce','numero','',{requis:true})}</div>
       <h4 class="sstitre">Profil professionnel</h4><div class="grid2">${champ('Métier recherché','metier','',{requis:true,max:120})}${champ("Années d'expérience",'exp','0',{type:'number',at:'min="0" max="70"'})}</div>

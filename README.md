@@ -18,7 +18,7 @@ En ligne : https://joby-senegal.vercel.app
 ## Avant l'ouverture au public
 1. Brancher un service d'envoi d'emails (Supabase > Authentication > SMTP). Le service fourni par défaut ne sert qu'aux essais.
 2. Brancher les paiements réels (`confirmer_paiement` est prête à recevoir les confirmations).
-3. Compléter l'email et l'adresse dans `site/confidentialite.html` et `site/suppression-compte.html` (repères « À COMPLÉTER »), puis les faire relire par un juriste.
+3. Ajouter l'email et l'adresse d'IDEA Corp dans `site/confidentialite.html` et `site/suppression-compte.html` (« version de démonstration »), puis les faire relire par un juriste.
 4. Supprimer les comptes de démonstration.
 
 ## Android

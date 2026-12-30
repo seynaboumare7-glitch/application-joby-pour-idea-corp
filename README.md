@@ -11,6 +11,7 @@ En ligne : https://joby-senegal.vercel.app
 - `supabase/tests/` : tests des règles d'accès, à lancer sur une base locale.
 - `tests-ecrans/` : essai des quatre espaces dans un navigateur, avec une base locale (PostgreSQL et PostgREST).
 - `android/` : l'application Android (`com.ideacorp.joby`), qui ouvre le site en plein écran. L'adresse se règle en haut de `android/app/build.gradle`.
+- `fichier-unique/` : fabrique `Joby-complet.html`, l'application et sa base dans un seul fichier utilisable sans Internet. Dans un dossier à part : `npm i @electric-sql/pglite@0.6.4 esbuild @fontsource/ibm-plex-sans`, puis `node fichier-unique/construire.mjs <ce dossier> Joby-complet.html`.
 - `docs/base-de-donnees.md` : règles et choix de la base.
 
 `site/config.js` contient l'adresse de la base et sa clé **publique**, faite pour être visible : ce sont les règles d'accès qui protègent les données. Ne jamais ajouter ici de mot de passe, de clé secrète Supabase ni de clé de signature Android : ce dépôt est public.
